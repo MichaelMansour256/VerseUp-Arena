@@ -1,6 +1,7 @@
 import { getAdjacentBibleVerse } from '../games/game-utils.js';
 import { quoteRendererMixin } from './quote-renderer.js';
 import { quoteSearchMixin } from './quote-search.js';
+import { messagesMixin } from '../../shared/messages.js';
 
 // Formats a book/chapter/verse into the app's Arabic reference style.
 function formatBibleReference(bookName, chapter, verse) {
@@ -14,6 +15,7 @@ function formatBibleReference(bookName, chapter, verse) {
 export const quoteFeatureMixin = {
     ...quoteRendererMixin,
     ...quoteSearchMixin,
+    ...messagesMixin,
 
     setupColorCombinations() {
         const colorOptions = document.querySelectorAll('.color-option');
@@ -286,19 +288,5 @@ export const quoteFeatureMixin = {
         if (typeof this.onVerseChange === 'function') this.onVerseChange();
         this.updateQuoteAdjacentButtons();
         this.generateImage();
-    },
-
-    showValidationMessage(message, type) {
-        const existingMessage = document.querySelector('.validation-message');
-        if (existingMessage) existingMessage.remove();
-
-        const messageDiv = document.createElement('div');
-        messageDiv.className = `validation-message ${type}`;
-        messageDiv.textContent = message;
-
-        const verseTextGroup = document.getElementById('verse-text').closest('.input-group');
-        verseTextGroup.appendChild(messageDiv);
-
-        setTimeout(() => messageDiv.remove(), 5000);
     }
 };
