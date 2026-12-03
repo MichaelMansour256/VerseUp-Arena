@@ -360,3 +360,11 @@
         text-align: center;
     }
 }
+
+/* Narrow phones: the logo already carries the wordmark (and its alt text
+   names the link), so drop the label rather than show "VerseUp Ar…". */
+@media (max-width: 420px) {
+    .navbar-brand-text {
+        display: none;
+    }
+}
