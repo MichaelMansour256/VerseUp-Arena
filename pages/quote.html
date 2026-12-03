@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <script>/* Branded splash only on the first page of a visit. */try{if(sessionStorage.getItem("verseup-splash-seen"))document.documentElement.classList.add("splash-seen");}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
     <title>VerseUp Arena</title>
     <meta name="description" content="بطاقات آيات وألعاب كتابية متنوعة، كلها في مكان واحد">
@@ -164,7 +165,7 @@
 
                     <div class="design-controls">
                         <div class="input-group">
-                            <label data-i18n="label-font">نوع الخط:</label>
+                            <label for="font-style" data-i18n="label-font">نوع الخط:</label>
                             <select id="font-style">
                                 <option value="thuluth-deco" data-i18n="font-thuluth">ثلث</option>
                                 <option value="amiri" data-i18n="font-amiri">أميري</option>
@@ -182,36 +183,36 @@
                         </div>
 
                         <div class="input-group">
-                            <label data-i18n="label-colors">مظهر الألوان:</label>
-                            <div class="color-combinations">
-                                <div class="color-option" data-bg="gradient1" data-text="white">
-                                    <div class="color-preview bg-gradient1"></div>
+                            <label id="color-combinations-label" data-i18n="label-colors">مظهر الألوان:</label>
+                            <div class="color-combinations" role="group" aria-labelledby="color-combinations-label">
+                                <button type="button" class="color-option" data-bg="gradient1" data-text="white" aria-pressed="false">
+                                    <span class="color-preview bg-gradient1" aria-hidden="true"></span>
                                     <span data-i18n="color-blue-white">أزرق أبيض</span>
-                                </div>
-                                <div class="color-option" data-bg="gradient5" data-text="white">
-                                    <div class="color-preview bg-gradient5"></div>
+                                </button>
+                                <button type="button" class="color-option" data-bg="gradient5" data-text="white" aria-pressed="false">
+                                    <span class="color-preview bg-gradient5" aria-hidden="true"></span>
                                     <span data-i18n="color-purple-white">بنفسجي أبيض</span>
-                                </div>
-                                <div class="color-option" data-bg="gradient3" data-text="white">
-                                    <div class="color-preview bg-gradient3"></div>
+                                </button>
+                                <button type="button" class="color-option" data-bg="gradient3" data-text="white" aria-pressed="false">
+                                    <span class="color-preview bg-gradient3" aria-hidden="true"></span>
                                     <span data-i18n="color-pink-white">وردي أبيض</span>
-                                </div>
-                                <div class="color-option" data-bg="decorative" data-text="gold">
-                                    <div class="color-preview bg-decorative"></div>
+                                </button>
+                                <button type="button" class="color-option" data-bg="decorative" data-text="gold" aria-pressed="false">
+                                    <span class="color-preview bg-decorative" aria-hidden="true"></span>
                                     <span data-i18n="color-dark-gold">داكن ذهبي</span>
-                                </div>
-                                <div class="color-option" data-bg="solid-white" data-text="black">
-                                    <div class="color-preview bg-solid-white"></div>
+                                </button>
+                                <button type="button" class="color-option" data-bg="solid-white" data-text="black" aria-pressed="false">
+                                    <span class="color-preview bg-solid-white" aria-hidden="true"></span>
                                     <span data-i18n="color-white-black">أبيض أسود</span>
-                                </div>
-                                <div class="color-option" data-bg="solid-cream" data-text="darkblue">
-                                    <div class="color-preview bg-solid-cream"></div>
+                                </button>
+                                <button type="button" class="color-option" data-bg="solid-cream" data-text="darkblue" aria-pressed="false">
+                                    <span class="color-preview bg-solid-cream" aria-hidden="true"></span>
                                     <span data-i18n="color-cream-blue">كريمي أزرق</span>
-                                </div>
-                                <div class="color-option" data-bg="solid-lightblue" data-text="black">
-                                    <div class="color-preview bg-solid-lightblue"></div>
+                                </button>
+                                <button type="button" class="color-option" data-bg="solid-lightblue" data-text="black" aria-pressed="false">
+                                    <span class="color-preview bg-solid-lightblue" aria-hidden="true"></span>
                                     <span data-i18n="color-lb-black">أزرق فاتح أسود</span>
-                                </div>
+                                </button>
                             </div>
                         </div>
 

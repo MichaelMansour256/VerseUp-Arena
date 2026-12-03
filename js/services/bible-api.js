@@ -13,7 +13,7 @@ class BibleAPI {
     }
 
     // Load the entire Bible data
-    async loadBibleData() {
+    async loadBibleData(onRetry) {
         if (this.cache.has('bibleData')) {
             return this.cache.get('bibleData');
         }
@@ -32,7 +32,10 @@ class BibleAPI {
         } catch (error) {
             console.error('Error loading Bible data:', error);
             this.showLoading(false);
-            this.showError('فشل تحميل بيانات الكتاب المقدس. يرجى المحاولة مرة أخرى.');
+            const message = (typeof I18N !== 'undefined' && I18N.t)
+                ? I18N.t('bible-load-error')
+                : 'فشل تحميل بيانات الكتاب المقدس. يرجى المحاولة مرة أخرى.';
+            this.showError(message, onRetry);
             return null;
         }
     }
@@ -338,19 +341,41 @@ class BibleAPI {
         });
     }
 
-    // Show error message
-    showError(message) {
+    // Show error message. With onRetry, the message stays on screen with a
+    // "try again" button instead of fading out, so a failed download is never
+    // mistaken for empty selects.
+    showError(message, onRetry) {
         const existingError = document.querySelector('.api-error');
         if (existingError) existingError.remove();
 
         const errorDiv = document.createElement('div');
         errorDiv.className = 'api-error validation-message error';
-        errorDiv.textContent = message;
-        
-        const container = document.querySelector('.verse-browser');
+        errorDiv.setAttribute('role', 'alert');
+
+        const text = document.createElement('span');
+        text.textContent = message;
+        errorDiv.appendChild(text);
+
+        if (typeof onRetry === 'function') {
+            const retryBtn = document.createElement('button');
+            retryBtn.type = 'button';
+            retryBtn.className = 'api-error-retry';
+            retryBtn.textContent = (typeof I18N !== 'undefined' && I18N.t)
+                ? I18N.t('retry-btn')
+                : 'حاول تاني';
+            retryBtn.addEventListener('click', () => {
+                errorDiv.remove();
+                onRetry();
+            });
+            errorDiv.appendChild(retryBtn);
+        }
+
+        const container = document.querySelector('.verse-selection-section, .memorize-game-section, main');
         if (container) {
-            container.appendChild(errorDiv);
-            setTimeout(() => errorDiv.remove(), 5000);
+            container.prepend(errorDiv);
+            if (typeof onRetry !== 'function') {
+                setTimeout(() => errorDiv.remove(), 5000);
+            }
         }
     }
 

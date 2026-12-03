@@ -141,7 +141,9 @@ class BibleQuoteGenerator {
         this.crosswordDifficultyKey = 'bible-crossword-difficulty';
 
         this.logoImage.onload = () => { this.logoLoaded = true; };
-        this.logoImage.src = 'assets/icons/logo.svg';
+        // Resolve from this module, not the page: pages live under /pages/ and a
+        // page-relative path 404s there, silently dropping the logo overlay.
+        this.logoImage.src = new URL('../assets/icons/logo.svg', import.meta.url).href;
 
         // Each page sets <body data-page="..."> so this shared app only wires
         // and initializes the feature rendered on the current page.
@@ -166,7 +168,7 @@ class BibleQuoteGenerator {
     async ensureBibleDataLoaded() {
         if (this.bibleData) return this.bibleData;
 
-        this.bibleData = await bibleAPI.loadBibleData();
+        this.bibleData = await bibleAPI.loadBibleData(() => this.ensureBibleDataLoaded());
         if (this.bibleData && !this.bibleDataReady) {
             // Only populate the controls that actually exist on this page.
             if (document.getElementById('book-select')) this.populateBookSelect();
@@ -191,6 +193,14 @@ class BibleQuoteGenerator {
     setupSplash() {
         const splash = document.getElementById('splash');
         if (!splash) return;
+
+        // The splash is a first-launch intro, not a per-page toll: later pages
+        // in the same visit hide it before paint (see the <head> script).
+        try { sessionStorage.setItem('verseup-splash-seen', '1'); } catch (e) { /* storage blocked */ }
+        if (document.documentElement.classList.contains('splash-seen')) {
+            splash.remove();
+            return;
+        }
 
         const startedAt = Date.now();
         const MIN_DISPLAY = 800; // keep the splash visible briefly for the branded intro

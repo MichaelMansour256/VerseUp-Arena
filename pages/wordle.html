@@ -1,10 +1,18 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
-    <title>هولي ووردل — VerseUp Arena</title>
-    <meta name="description" content="اختر عدد الحروف (4 إلى 7) وخمّن كلمة من الكتاب المقدس خلال ست محاولات مثل لعبة ووردل.">
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <script>/* Branded splash only on the first page of a visit. */try{if(sessionStorage.getItem("verseup-splash-seen"))document.documentElement.classList.add("splash-seen");}catch(e){}</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+
+    <title>هولي ووردل — VerseUp Arena</title>
+
+    <meta name="description" content="اختر عدد الحروف (4 إلى 7) وخمّن كلمة من الكتاب المقدس خلال ست محاولات مثل لعبة ووردل.">
+
     <meta name="theme-color" content="#0d1b2e">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,37 +20,63 @@
     <meta name="apple-mobile-web-app-title" content="VerseUp">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" type="image/png" href="../assets/images/verseup_logo.png">
-    <link rel="apple-touch-icon" href="/assets/images/pwa-192x192.png">
-    <link rel="icon" type="image/png" href="../assets/images/verseup_logo.png">
+    <link rel="apple-touch-icon" href="/assets/images/pwa-192x192.png">
+
+    <link rel="icon" type="image/png" href="../assets/images/verseup_logo.png">
+
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/games/common.css">
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/navigation.css">
-    <link rel="stylesheet" href="../css/games/wordle.css">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=Lateef:wght@400;700&family=Scheherazade:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Changa:wght@400;700&family=Cairo:wght@400;700&family=Markazi+Text:wght@400;700&family=Katibeh:wght@400;700&family=Mirza:wght@400;700&family=Harmattan:wght@400;700&family=El+Messiri:wght@400;700&family=Diwan+Kufi:wght@400;700&family=Thuluth+Deco:wght@400;700&display=swap" rel="stylesheet">
-</head>
-<body data-page="wordle">
-        <div id="splash">
-        <div class="splash-inner">
-            <img src="../assets/images/verseup_logo.png" alt="VerseUp Arena" class="splash-logo">
-            <div class="splash-title">VerseUp Arena</div>
-            <div class="splash-tag" data-i18n="splash-tag">بطاقات، آيات، وألعاب كتابية في مكان واحد</div>
-            <div class="splash-spinner" aria-hidden="true"></div>
-        </div>
-    </div>
-    <div class="container">
-
-    <nav class="navbar" aria-label="التنقل الرئيسي">
-        <a class="navbar-brand" href="../index.html">
-            <img src="../assets/images/verseup_logo.png" alt="VerseUp Arena">
-            <span class="navbar-brand-text">VerseUp Arena</span>
-        </a>
-
-        <button class="navbar-toggle" type="button" aria-label="القائمة" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
-
+    <link rel="stylesheet" href="../css/games/wordle.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=Lateef:wght@400;700&family=Scheherazade:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Changa:wght@400;700&family=Cairo:wght@400;700&family=Markazi+Text:wght@400;700&family=Katibeh:wght@400;700&family=Mirza:wght@400;700&family=Harmattan:wght@400;700&family=El+Messiri:wght@400;700&family=Diwan+Kufi:wght@400;700&family=Thuluth+Deco:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body data-page="wordle">
+
+        <div id="splash">
+
+        <div class="splash-inner">
+
+            <img src="../assets/images/verseup_logo.png" alt="VerseUp Arena" class="splash-logo">
+
+            <div class="splash-title">VerseUp Arena</div>
+
+            <div class="splash-tag" data-i18n="splash-tag">بطاقات، آيات، وألعاب كتابية في مكان واحد</div>
+
+            <div class="splash-spinner" aria-hidden="true"></div>
+
+        </div>
+
+    </div>
+
+    <div class="container">
+
+
+
+    <nav class="navbar" aria-label="التنقل الرئيسي">
+
+        <a class="navbar-brand" href="../index.html">
+
+            <img src="../assets/images/verseup_logo.png" alt="VerseUp Arena">
+
+            <span class="navbar-brand-text">VerseUp Arena</span>
+
+        </a>
+
+
+
+        <button class="navbar-toggle" type="button" aria-label="القائمة" aria-expanded="false">
+
+            <span></span><span></span><span></span>
+
+        </button>
+
+
+
                 <ul class="navbar-links">
             <li><a class="navbar-link" href="../index.html" data-i18n="nav-short-home">الرئيسية</a></li>
             <li class="navbar-games" id="navbar-games">
@@ -52,92 +86,179 @@
                 </button>
                 <ul class="navbar-games-menu" id="navbar-games-menu" aria-label="الألعاب"></ul>
             </li>
-        </ul>
-
-        <div class="navbar-controls">
-            <button id="lang-toggle" class="nav-btn" type="button" data-i18n="lang-toggle">EN</button>
-            <button id="theme-toggle" class="nav-btn" type="button" aria-label="تبديل المظهر">🌙</button>
-        </div>
-    </nav>
-
-        <main>
-<section class="wordle-game-section view-panel" id="wordle-view-panel">
-                <div class="game-header">
-                    <div>
-                        <h2 data-i18n="wordle-title">لعبة هولي ووردل</h2>
-                        <p data-i18n="wordle-desc">اختر عدد الحروف، ثم خمّن كلمة من الكتاب المقدس خلال ست محاولات.</p>
-                    </div>
-                    <div class="game-score-card">
-                        <span data-i18n="score-label">الدرجة</span>
-                        <strong id="wordle-game-score">0%</strong>
-                    </div>
-                </div>
-
-                <div class="wordle-game-shell">
-                    <div class="game-controls wordle-controls">
-                        <div class="game-stats-bar wordle-stats-bar">
-                            <div class="game-stat"><span data-i18n="stat-time">الوقت</span><strong id="wordle-game-timer">00:00</strong></div>
-                            <div class="game-stat"><span data-i18n="stat-category">الفئة</span><strong id="wordle-game-category">-</strong></div>
-                            <div class="game-stat"><span data-i18n="stat-attempts">المحاولات</span><strong id="wordle-game-attempts">6 / 6</strong></div>
-                        </div>
-                        <div class="game-settings-grid wordle-settings-grid">
-                            <div class="input-group">
-                                <label for="wordle-category-select" data-i18n="label-category">نوع الكلمات:</label>
-                                <select id="wordle-category-select">
-                                    <option value="random" selected data-i18n="cat-random">عشوائي</option>
-                                    <option value="book" data-i18n="cat-book">اسم سفر</option>
-                                    <option value="name" data-i18n="cat-name">اسم</option>
-                                    <option value="place" data-i18n="cat-place">مكان</option>
-                                    <option value="prophet" data-i18n="cat-prophet">نبي</option>
-                                    <option value="king" data-i18n="cat-king">ملك</option>
-                                    <option value="woman" data-i18n="cat-woman">امرأة</option>
-                                    <option value="tribe" data-i18n="cat-tribe">سبط</option>
-                                    <option value="feast" data-i18n="cat-feast">عيد</option>
-                                    <option value="artifact" data-i18n="cat-artifact">أداة مقدسة</option>
-                                </select>
-                            </div>
-                            <div class="input-group">
-                                <label for="wordle-length-select" data-i18n="label-wordle-length">عدد الحروف:</label>
-                                <select id="wordle-length-select">
-                                    <option value="4" data-i18n="wordle-len-4">4 حروف</option>
-                                    <option value="5" selected data-i18n="wordle-len-5">5 حروف</option>
-                                    <option value="6" data-i18n="wordle-len-6">6 حروف</option>
-                                    <option value="7" data-i18n="wordle-len-7">7 حروف</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="game-buttons">
-                            <button id="wordle-next-btn" class="game-btn" disabled data-i18n="btn-new-word">كلمة جديدة</button>
-                            <button id="wordle-reveal-btn" class="game-btn secondary" disabled data-i18n="btn-reveal">أظهر الإجابة</button>
-                        </div>
-
-                        <div class="game-status" id="wordle-game-status" aria-live="polite" data-i18n="wordle-status">خمّن الكلمة السرية من الكتاب خلال ست محاولات.</div>
-                    </div>
-
-                    <div class="game-board wordle-board-panel">
-                        <div class="game-prompt wordle-prompt">
-                            <label data-i18n="label-wordle-clue">لوحة التخمين — خمّن الكلمة السرية خلال ست محاولات:</label>
-                            <div id="wordle-board" class="wordle-board" dir="rtl" aria-label="لوحة تخمين الكلمة"></div>
-                        </div>
-
-                        <div id="wordle-keyboard" class="wordle-keyboard" dir="ltr" aria-label="لوحة مفاتيح عربية"></div>
-
-                        <button type="button" id="wordle-again-btn" class="game-btn primary wordle-again-btn" hidden data-i18n="btn-new-word">كلمة جديدة</button>
-                    </div>
-                </div>
-            </section>
-            
-        </main>
-
-        <footer class="site-footer">
-            <p class="footer-note" data-i18n="footer-note">صمم وطور بواسطة مايكل منصور</p>
-        </footer>
-    </div>
-        <script src="../js/data/bible-database.js"></script>
-    <script src="../js/services/bible-api.js"></script>
-    <script src="../js/services/i18n.js"></script>
+        </ul>
+
+
+
+        <div class="navbar-controls">
+
+            <button id="lang-toggle" class="nav-btn" type="button" data-i18n="lang-toggle">EN</button>
+
+            <button id="theme-toggle" class="nav-btn" type="button" aria-label="تبديل المظهر">🌙</button>
+
+        </div>
+
+    </nav>
+
+
+
+        <main>
+
+<section class="wordle-game-section view-panel" id="wordle-view-panel">
+
+                <div class="game-header">
+
+                    <div>
+
+                        <h2 data-i18n="wordle-title">لعبة هولي ووردل</h2>
+
+                        <p data-i18n="wordle-desc">اختر عدد الحروف، ثم خمّن كلمة من الكتاب المقدس خلال ست محاولات.</p>
+
+                    </div>
+
+                    <div class="game-score-card">
+
+                        <span data-i18n="score-label">الدرجة</span>
+
+                        <strong id="wordle-game-score">0%</strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="wordle-game-shell">
+
+                    <div class="game-controls wordle-controls">
+
+                        <div class="game-stats-bar wordle-stats-bar">
+
+                            <div class="game-stat"><span data-i18n="stat-time">الوقت</span><strong id="wordle-game-timer">00:00</strong></div>
+
+                            <div class="game-stat"><span data-i18n="stat-category">الفئة</span><strong id="wordle-game-category">-</strong></div>
+
+                            <div class="game-stat"><span data-i18n="stat-attempts">المحاولات</span><strong id="wordle-game-attempts">6 / 6</strong></div>
+
+                        </div>
+
+                        <div class="game-settings-grid wordle-settings-grid">
+
+                            <div class="input-group">
+
+                                <label for="wordle-category-select" data-i18n="label-category">نوع الكلمات:</label>
+
+                                <select id="wordle-category-select">
+
+                                    <option value="random" selected data-i18n="cat-random">عشوائي</option>
+
+                                    <option value="book" data-i18n="cat-book">اسم سفر</option>
+
+                                    <option value="name" data-i18n="cat-name">اسم</option>
+
+                                    <option value="place" data-i18n="cat-place">مكان</option>
+
+                                    <option value="prophet" data-i18n="cat-prophet">نبي</option>
+
+                                    <option value="king" data-i18n="cat-king">ملك</option>
+
+                                    <option value="woman" data-i18n="cat-woman">امرأة</option>
+
+                                    <option value="tribe" data-i18n="cat-tribe">سبط</option>
+
+                                    <option value="feast" data-i18n="cat-feast">عيد</option>
+
+                                    <option value="artifact" data-i18n="cat-artifact">أداة مقدسة</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="input-group">
+
+                                <label for="wordle-length-select" data-i18n="label-wordle-length">عدد الحروف:</label>
+
+                                <select id="wordle-length-select">
+
+                                    <option value="4" data-i18n="wordle-len-4">4 حروف</option>
+
+                                    <option value="5" selected data-i18n="wordle-len-5">5 حروف</option>
+
+                                    <option value="6" data-i18n="wordle-len-6">6 حروف</option>
+
+                                    <option value="7" data-i18n="wordle-len-7">7 حروف</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="game-buttons">
+
+                            <button id="wordle-next-btn" class="game-btn" disabled data-i18n="btn-new-word">كلمة جديدة</button>
+
+                            <button id="wordle-reveal-btn" class="game-btn secondary" disabled data-i18n="btn-reveal">أظهر الإجابة</button>
+
+                        </div>
+
+
+
+                        <div class="game-status" id="wordle-game-status" aria-live="polite" data-i18n="wordle-status">خمّن الكلمة السرية من الكتاب خلال ست محاولات.</div>
+
+                    </div>
+
+
+
+                    <div class="game-board wordle-board-panel">
+
+                        <div class="game-prompt wordle-prompt">
+
+                            <label data-i18n="label-wordle-clue">لوحة التخمين — خمّن الكلمة السرية خلال ست محاولات:</label>
+
+                            <div id="wordle-board" class="wordle-board" dir="rtl" aria-label="لوحة تخمين الكلمة"></div>
+
+                        </div>
+
+
+
+                        <div id="wordle-keyboard" class="wordle-keyboard" dir="ltr" aria-label="لوحة مفاتيح عربية"></div>
+
+
+
+                        <button type="button" id="wordle-again-btn" class="game-btn primary wordle-again-btn" hidden data-i18n="btn-new-word">كلمة جديدة</button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            
+
+        </main>
+
+
+
+        <footer class="site-footer">
+
+            <p class="footer-note" data-i18n="footer-note">صمم وطور بواسطة مايكل منصور</p>
+
+        </footer>
+
+    </div>
+
+        <script src="../js/data/bible-database.js"></script>
+
+    <script src="../js/services/bible-api.js"></script>
+
+    <script src="../js/services/i18n.js"></script>
+
     <script src="../js/pwa.js"></script>
-    <script type="module" src="../js/app.js"></script>
-</body>
+    <script type="module" src="../js/app.js"></script>
+
+</body>
+
 </html>
