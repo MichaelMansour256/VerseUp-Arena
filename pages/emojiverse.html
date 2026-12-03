@@ -1,10 +1,18 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
-    <title>إيموجي آية (EmojiVerse) — VerseUp Arena</title>
-    <meta name="description" content="اقرأ مجموعة الإيموجي ثم اقلب البطاقة لتكتشف القصة أو الحدث أو الآية من الكتاب المقدس.">
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <script>/* Branded splash only on the first page of a visit. */try{if(sessionStorage.getItem("verseup-splash-seen"))document.documentElement.classList.add("splash-seen");}catch(e){}</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+
+    <title>إيموجي آية (EmojiVerse) — VerseUp Arena</title>
+
+    <meta name="description" content="اقرأ مجموعة الإيموجي ثم اقلب البطاقة لتكتشف القصة أو الحدث أو الآية من الكتاب المقدس.">
+
     <meta name="theme-color" content="#0d1b2e">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,37 +20,63 @@
     <meta name="apple-mobile-web-app-title" content="VerseUp">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" type="image/png" href="../assets/images/verseup_logo.png">
-    <link rel="apple-touch-icon" href="/assets/images/pwa-192x192.png">
-    <link rel="icon" type="image/png" href="../assets/images/verseup_logo.png">
+    <link rel="apple-touch-icon" href="/assets/images/pwa-192x192.png">
+
+    <link rel="icon" type="image/png" href="../assets/images/verseup_logo.png">
+
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/games/common.css">
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/navigation.css">
-    <link rel="stylesheet" href="../css/games/emojiverse.css">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=Lateef:wght@400;700&family=Scheherazade:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Changa:wght@400;700&family=Cairo:wght@400;700&family=Markazi+Text:wght@400;700&family=Katibeh:wght@400;700&family=Mirza:wght@400;700&family=Harmattan:wght@400;700&family=El+Messiri:wght@400;700&family=Diwan+Kufi:wght@400;700&family=Thuluth+Deco:wght@400;700&display=swap" rel="stylesheet">
-</head>
-<body data-page="emojiverse">
-        <div id="splash">
-        <div class="splash-inner">
-            <img src="../assets/images/verseup_logo.png" alt="VerseUp Arena" class="splash-logo">
-            <div class="splash-title">VerseUp Arena</div>
-            <div class="splash-tag" data-i18n="splash-tag">بطاقات، آيات، وألعاب كتابية في مكان واحد</div>
-            <div class="splash-spinner" aria-hidden="true"></div>
-        </div>
-    </div>
-    <div class="container">
-
-    <nav class="navbar" aria-label="التنقل الرئيسي">
-        <a class="navbar-brand" href="../index.html">
-            <img src="../assets/images/verseup_logo.png" alt="VerseUp Arena">
-            <span class="navbar-brand-text">VerseUp Arena</span>
-        </a>
-
-        <button class="navbar-toggle" type="button" aria-label="القائمة" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
-
+    <link rel="stylesheet" href="../css/games/emojiverse.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=Lateef:wght@400;700&family=Scheherazade:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Changa:wght@400;700&family=Cairo:wght@400;700&family=Markazi+Text:wght@400;700&family=Katibeh:wght@400;700&family=Mirza:wght@400;700&family=Harmattan:wght@400;700&family=El+Messiri:wght@400;700&family=Diwan+Kufi:wght@400;700&family=Thuluth+Deco:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body data-page="emojiverse">
+
+        <div id="splash">
+
+        <div class="splash-inner">
+
+            <img src="../assets/images/verseup_logo.png" alt="VerseUp Arena" class="splash-logo">
+
+            <div class="splash-title">VerseUp Arena</div>
+
+            <div class="splash-tag" data-i18n="splash-tag">بطاقات، آيات، وألعاب كتابية في مكان واحد</div>
+
+            <div class="splash-spinner" aria-hidden="true"></div>
+
+        </div>
+
+    </div>
+
+    <div class="container">
+
+
+
+    <nav class="navbar" aria-label="التنقل الرئيسي">
+
+        <a class="navbar-brand" href="../index.html">
+
+            <img src="../assets/images/verseup_logo.png" alt="VerseUp Arena">
+
+            <span class="navbar-brand-text">VerseUp Arena</span>
+
+        </a>
+
+
+
+        <button class="navbar-toggle" type="button" aria-label="القائمة" aria-expanded="false">
+
+            <span></span><span></span><span></span>
+
+        </button>
+
+
+
                 <ul class="navbar-links">
             <li><a class="navbar-link" href="../index.html" data-i18n="nav-short-home">الرئيسية</a></li>
             <li class="navbar-games" id="navbar-games">
@@ -52,91 +86,178 @@
                 </button>
                 <ul class="navbar-games-menu" id="navbar-games-menu" aria-label="الألعاب"></ul>
             </li>
-        </ul>
-
-        <div class="navbar-controls">
-            <button id="lang-toggle" class="nav-btn" type="button" data-i18n="lang-toggle">EN</button>
-            <button id="theme-toggle" class="nav-btn" type="button" aria-label="تبديل المظهر">🌙</button>
-        </div>
-    </nav>
-
-        <main>
-<section class="emojiverse-game-section view-panel" id="emojiverse-view-panel">
-                <div class="game-header">
-                    <div>
-                        <h2 data-i18n="emojiverse-title">لعبة إيموجي آية</h2>
-                        <p data-i18n="emojiverse-desc">اقرأ الإيموجي ثم اضغط على البطاقة لكشف القصة أو الحدث أو الآية.</p>
-                    </div>
-                    <div class="game-score-card">
-                        <span data-i18n="emojiverse-score-label">الدرجة</span>
-                        <strong id="emojiverse-game-score">0%</strong>
-                        <small class="emojiverse-score-hint" data-i18n="emojiverse-score-hint">نسبة من عرفتهم</small>
-                    </div>
-                </div>
-
-                <div class="game-controls emojiverse-controls">
-                    <div class="game-stats-bar emojiverse-stats-bar">
-                        <div class="game-stat"><span data-i18n="stat-category">الفئة</span><strong id="emojiverse-game-category">-</strong></div>
-                        <div class="game-stat"><span data-i18n="emojiverse-stat-count">عدد البطاقات</span><strong id="emojiverse-game-count">0</strong></div>
-                        <div class="game-stat"><span data-i18n="emojiverse-knew-stat">عرفتها</span><strong id="emojiverse-game-knew">0</strong></div>
-                        <div class="game-stat"><span data-i18n="emojiverse-didnt-stat">لم أعرفها</span><strong id="emojiverse-game-didnt">0</strong></div>
-                    </div>
-
-                    <div class="game-settings-grid emojiverse-settings-grid">
-                        <div class="input-group">
-                            <label for="emojiverse-difficulty-select" data-i18n="label-difficulty">مستوى الصعوبة:</label>
-                            <select id="emojiverse-difficulty-select">
-                                <option value="easy" data-i18n="diff-easy">سهل</option>
-                                <option value="medium" selected data-i18n="diff-medium">متوسط</option>
-                                <option value="hard" data-i18n="diff-hard">صعب</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="game-buttons">
-                        <button id="emojiverse-next-btn" class="game-btn" disabled data-i18n="btn-new-card">بطاقة جديدة</button>
-                    </div>
-
-                    <div class="game-status" id="emojiverse-game-status" aria-live="polite" data-i18n="emojiverse-status">اقرأ الإيموجي وقلّب البطاقة، ثم حدّد: هل عرفتها؟</div>
-                </div>
-
-                <div class="game-board emojiverse-board">
-                    <div class="game-prompt emojiverse-prompt">
-                        <label data-i18n="label-emojiverse-clue">التلميح — ما القصة؟</label>
-
-                        <div class="flip-card" id="emojiverse-flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="اضغط لكشف الإجابة">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-face flip-card-front">
-                                    <div class="emojiverse-q" data-i18n="emojiverse-q">؟ ما القصة</div>
-                                    <div class="emojiverse-emoji-row" id="emojiverse-game-emoji">🎬🧩✨</div>
-                                    <div class="emojiverse-tap-hint" data-i18n="emojiverse-tap-hint">اضغط البطاقة لقلبها، ثم اسحبها يسارًا/يمينًا للتقييم</div>
-                                </div>
-                                <div class="flip-card-face flip-card-back">
-                                    <div class="emojiverse-answer-label" data-i18n="emojiverse-answer-label">الإجابة هي:</div>
-                                    <div class="emojiverse-answer" id="emojiverse-game-answer">---</div>
-                                    <div class="emojiverse-story" id="emojiverse-game-story"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="emojiverse-grade-row">
-                            <button id="emojiverse-knew-btn" class="game-btn emojiverse-knew-btn" type="button" disabled data-i18n="emojiverse-knew">✓ عرفتها</button>
-                            <button id="emojiverse-didnt-btn" class="game-btn emojiverse-didnt-btn" type="button" disabled data-i18n="emojiverse-didnt">✗ لم أعرفها</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        
-        </main>
-
-        <footer class="site-footer">
-            <p class="footer-note" data-i18n="footer-note">صمم وطور بواسطة مايكل منصور</p>
-        </footer>
-    </div>
-        <script src="../js/data/bible-database.js"></script>
-    <script src="../js/services/bible-api.js"></script>
-    <script src="../js/services/i18n.js"></script>
+        </ul>
+
+
+
+        <div class="navbar-controls">
+
+            <button id="lang-toggle" class="nav-btn" type="button" data-i18n="lang-toggle">EN</button>
+
+            <button id="theme-toggle" class="nav-btn" type="button" aria-label="تبديل المظهر">🌙</button>
+
+        </div>
+
+    </nav>
+
+
+
+        <main>
+
+<section class="emojiverse-game-section view-panel" id="emojiverse-view-panel">
+
+                <div class="game-header">
+
+                    <div>
+
+                        <h2 data-i18n="emojiverse-title">لعبة إيموجي آية</h2>
+
+                        <p data-i18n="emojiverse-desc">اقرأ الإيموجي ثم اضغط على البطاقة لكشف القصة أو الحدث أو الآية.</p>
+
+                    </div>
+
+                    <div class="game-score-card">
+
+                        <span data-i18n="emojiverse-score-label">الدرجة</span>
+
+                        <strong id="emojiverse-game-score">0%</strong>
+
+                        <small class="emojiverse-score-hint" data-i18n="emojiverse-score-hint">نسبة من عرفتهم</small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="game-controls emojiverse-controls">
+
+                    <div class="game-stats-bar emojiverse-stats-bar">
+
+                        <div class="game-stat"><span data-i18n="stat-category">الفئة</span><strong id="emojiverse-game-category">-</strong></div>
+
+                        <div class="game-stat"><span data-i18n="emojiverse-stat-count">عدد البطاقات</span><strong id="emojiverse-game-count">0</strong></div>
+
+                        <div class="game-stat"><span data-i18n="emojiverse-knew-stat">عرفتها</span><strong id="emojiverse-game-knew">0</strong></div>
+
+                        <div class="game-stat"><span data-i18n="emojiverse-didnt-stat">لم أعرفها</span><strong id="emojiverse-game-didnt">0</strong></div>
+
+                    </div>
+
+
+
+                    <div class="game-settings-grid emojiverse-settings-grid">
+
+                        <div class="input-group">
+
+                            <label for="emojiverse-difficulty-select" data-i18n="label-difficulty">مستوى الصعوبة:</label>
+
+                            <select id="emojiverse-difficulty-select">
+
+                                <option value="easy" data-i18n="diff-easy">سهل</option>
+
+                                <option value="medium" selected data-i18n="diff-medium">متوسط</option>
+
+                                <option value="hard" data-i18n="diff-hard">صعب</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="game-buttons">
+
+                        <button id="emojiverse-next-btn" class="game-btn" disabled data-i18n="btn-new-card">بطاقة جديدة</button>
+
+                    </div>
+
+
+
+                    <div class="game-status" id="emojiverse-game-status" aria-live="polite" data-i18n="emojiverse-status">اقرأ الإيموجي وقلّب البطاقة، ثم حدّد: هل عرفتها؟</div>
+
+                </div>
+
+
+
+                <div class="game-board emojiverse-board">
+
+                    <div class="game-prompt emojiverse-prompt">
+
+                        <label data-i18n="label-emojiverse-clue">التلميح — ما القصة؟</label>
+
+
+
+                        <div class="flip-card" id="emojiverse-flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="اضغط لكشف الإجابة">
+
+                            <div class="flip-card-inner">
+
+                                <div class="flip-card-face flip-card-front">
+
+                                    <div class="emojiverse-q" data-i18n="emojiverse-q">؟ ما القصة</div>
+
+                                    <div class="emojiverse-emoji-row" id="emojiverse-game-emoji">🎬🧩✨</div>
+
+                                    <div class="emojiverse-tap-hint" data-i18n="emojiverse-tap-hint">اضغط البطاقة لقلبها، ثم اسحبها يسارًا/يمينًا للتقييم</div>
+
+                                </div>
+
+                                <div class="flip-card-face flip-card-back">
+
+                                    <div class="emojiverse-answer-label" data-i18n="emojiverse-answer-label">الإجابة هي:</div>
+
+                                    <div class="emojiverse-answer" id="emojiverse-game-answer">---</div>
+
+                                    <div class="emojiverse-story" id="emojiverse-game-story"></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="emojiverse-grade-row">
+
+                            <button id="emojiverse-knew-btn" class="game-btn emojiverse-knew-btn" type="button" disabled data-i18n="emojiverse-knew">✓ عرفتها</button>
+
+                            <button id="emojiverse-didnt-btn" class="game-btn emojiverse-didnt-btn" type="button" disabled data-i18n="emojiverse-didnt">✗ لم أعرفها</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        
+
+        </main>
+
+
+
+        <footer class="site-footer">
+
+            <p class="footer-note" data-i18n="footer-note">صمم وطور بواسطة مايكل منصور</p>
+
+        </footer>
+
+    </div>
+
+        <script src="../js/data/bible-database.js"></script>
+
+    <script src="../js/services/bible-api.js"></script>
+
+    <script src="../js/services/i18n.js"></script>
+
     <script src="../js/pwa.js"></script>
-    <script type="module" src="../js/app.js"></script>
-</body>
-</html>
+    <script type="module" src="../js/app.js"></script>
+
+</body>
+
+</html>
+

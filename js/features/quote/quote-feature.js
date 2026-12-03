@@ -18,14 +18,23 @@ export const quoteFeatureMixin = {
     setupColorCombinations() {
         const colorOptions = document.querySelectorAll('.color-option');
 
+        // Swatches are <button aria-pressed> so keyboard and screen-reader
+        // users can choose a background too.
+        const markSelected = (selected) => {
+            colorOptions.forEach(opt => {
+                const isSelected = opt === selected;
+                opt.classList.toggle('selected', isSelected);
+                opt.setAttribute('aria-pressed', String(isSelected));
+            });
+        };
+
         if (colorOptions.length > 0) {
-            colorOptions[0].classList.add('selected');
+            markSelected(colorOptions[0]);
         }
 
         colorOptions.forEach(option => {
             option.addEventListener('click', () => {
-                colorOptions.forEach(opt => opt.classList.remove('selected'));
-                option.classList.add('selected');
+                markSelected(option);
                 this.selectedBg = option.dataset.bg;
                 this.selectedText = option.dataset.text;
                 this.updatePreview();

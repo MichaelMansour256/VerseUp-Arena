@@ -298,6 +298,11 @@ header p {
     }
 }
 
+/* Already shown once this visit: skip it on every later page. */
+.splash-seen #splash {
+    display: none;
+}
+
 #splash.splash-hidden {
     opacity: 0;
     visibility: hidden;
