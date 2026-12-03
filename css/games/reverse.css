@@ -13,7 +13,7 @@
 }
 
 .reverse-board {
-    grid-template-columns: 1fr 0.9fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
 }
 
 .reverse-prompt,
@@ -43,7 +43,7 @@
 }
 
 .reverse-settings-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .reverse-stats-bar {

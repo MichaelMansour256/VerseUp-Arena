@@ -13,7 +13,7 @@
 }
 
 .scramble-board {
-    grid-template-columns: 1fr 0.9fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
 }
 
 .scramble-prompt,
@@ -43,7 +43,7 @@
 }
 
 .scramble-settings-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .scramble-stats-bar {
