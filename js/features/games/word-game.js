@@ -6,6 +6,7 @@ import {
     getAnswerVariants,
     normalizeAnswerText
 } from './game-utils.js';
+import { newRoundId, reportRoundCompleted } from '../../shared/arena-bridge.js';
 
 // Factory for the two "word" games (الكلمات المعكوسة / الكلمات المبعثرة).
 // They share the exact same skeleton: category + difficulty selects, a term
@@ -125,7 +126,9 @@ export function createWordGameMixin({
                 category: selected.category,
                 difficulty: document.getElementById(`${prefix}-difficulty-select`).value || 'medium',
                 lastScore: 0,
-                answers: selected.answers || getAnswerVariants(selected.term)
+                answers: selected.answers || getAnswerVariants(selected.term),
+                roundId: newRoundId(prefix),
+                revealed: false
             };
 
             document.getElementById(`${prefix}-game-clue`).textContent = clue;
@@ -185,6 +188,10 @@ export function createWordGameMixin({
             document.getElementById(`${prefix}-next-btn`).disabled = false;
 
             if (isCorrect) {
+                // A revealed answer earns nothing in the embedding app (e3dady).
+                if (!this[stateProp].revealed) {
+                    reportRoundCompleted({ game: prefix, roundId: this[stateProp].roundId, score });
+                }
                 document.getElementById(`${prefix}-reveal-btn`).disabled = true;
                 const answerInput = document.getElementById(`${prefix}-game-answer`);
                 if (answerInput) answerInput.disabled = true;
@@ -224,6 +231,7 @@ export function createWordGameMixin({
         [`reveal${stem}GameAnswer`]() {
             if (!this[stateProp].term) return;
 
+            this[stateProp].revealed = true;
             document.getElementById(`${prefix}-game-answer`).value = this[stateProp].term;
             if (onReveal) onReveal.call(this);
             document.getElementById(`${prefix}-game-status`).textContent = 'تم إظهار الإجابة الصحيحة.';

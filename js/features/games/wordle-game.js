@@ -17,6 +17,7 @@ import {
     WORDLE_KEY_ROWS,
     WORDLE_MAX_ATTEMPTS
 } from '../../data/games/wordle-data.js';
+import { newRoundId, reportRoundCompleted } from '../../shared/arena-bridge.js';
 
 const WORDLE_STATUS_RANK = { absent: 1, present: 2, correct: 3 };
 
@@ -215,7 +216,8 @@ export const wordleGameMixin = {
             rows: [],
             current: [],
             finished: null,
-            lastScore: 0
+            lastScore: 0,
+            roundId: newRoundId('wordle')
         };
 
         document.getElementById('wordle-game-category').textContent = selected.category;
@@ -381,6 +383,7 @@ export const wordleGameMixin = {
             state.finished = 'won';
             const score = this.calcWordleScore();
             state.lastScore = score;
+            reportRoundCompleted({ game: 'wordle', roundId: state.roundId, score });
             document.getElementById('wordle-game-score').textContent = `${score}%`;
             document.getElementById('wordle-game-status').textContent =
                 `أحسنت! الكلمة الصحيحة هي "${state.target}". درجتك: ${score}%`;

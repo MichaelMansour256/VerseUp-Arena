@@ -1,4 +1,5 @@
 import { normalizeArabicForMatch } from './game-utils.js';
+import { reportRoundCompleted, newRoundId } from '../../shared/arena-bridge.js';
 
 export function normalizeCrosswordTerm(text = '') {
     return String(text || '')
@@ -203,6 +204,8 @@ export const crosswordGameMixin = {
         this.crosswordGameState.selectedCell = null;
         this.crosswordGameState.crosswordSolved = new Map();
         this.crosswordGameState.score = 0;
+        this.crosswordGameState.roundId = newRoundId('crossword');
+        this.crosswordGameState.revealedAny = false;
         this.crosswordGameState.totalRounds = Math.max(1, this.crosswordGameState.entries.length);
         this.crosswordGameState.puzzleTitle = selectedPuzzle.title;
         this.renderCrosswordPuzzle();
@@ -231,6 +234,8 @@ export const crosswordGameMixin = {
         this.crosswordGameState.selectedCell = null;
         this.crosswordGameState.crosswordSolved = new Map();
         this.crosswordGameState.score = 0;
+        this.crosswordGameState.roundId = newRoundId('crossword');
+        this.crosswordGameState.revealedAny = false;
         this.crosswordGameState.totalRounds = Math.max(1, this.crosswordGameState.entries.length);
         this.renderCrosswordPuzzle();
         return fallback;
@@ -663,6 +668,7 @@ export const crosswordGameMixin = {
             }
             this.crosswordGameState.crosswordSolved = solvedMap;
             this.crosswordGameState.score += 1;
+            this.reportCrosswordBoardIfComplete();
             this.crosswordGameState.guess = expectedAnswer;
             this.crosswordGameState.status = 'صح! الإجابة صحيحة.';
             this.renderCrosswordPuzzle();
@@ -675,11 +681,24 @@ export const crosswordGameMixin = {
         this.renderCrosswordPuzzle();
     },
 
+    // Every cell of every word on the board is locked in by correct checks.
+    reportCrosswordBoardIfComplete() {
+        const state = this.crosswordGameState;
+        if (state.revealedAny || !state.roundId || !state.entries || !state.entries.length) return false;
+        const solvedMap = state.crosswordSolved || new Map();
+        const complete = state.entries.every(entry => Array.isArray(entry.cells) && entry.cells.length
+            && entry.cells.every(cell => solvedMap.has(`${cell.row}:${cell.col}`)));
+        if (!complete) return false;
+        return reportRoundCompleted({ game: 'crossword', roundId: state.roundId, score: 100 });
+    },
+
     revealCrosswordAnswer() {
         const entry = this.crosswordGameState.current;
         if (!entry) return;
 
-        // Revealed answers also stay locked on the board.
+        // Revealed answers also stay locked on the board, but the board then
+        // no longer counts as solved for the embedding app's XP.
+        this.crosswordGameState.revealedAny = true;
         const solvedMap = this.crosswordGameState.crosswordSolved || new Map();
         if (entry.cells) {
             entry.cells.forEach((cell, index) => {

@@ -1,6 +1,6 @@
-const STATIC_CACHE = 'verseup-static-v2';
-const ROUTES_CACHE = 'verseup-routes-v2';
-const DYNAMIC_CACHE = 'verseup-dynamic-v2';
+const STATIC_CACHE = 'verseup-static-v3';
+const ROUTES_CACHE = 'verseup-routes-v3';
+const DYNAMIC_CACHE = 'verseup-dynamic-v3';
 
 const PRECACHE_URLS = [
     '/', '/index.html', '/offline.html',
@@ -40,6 +40,7 @@ const PRECACHE_URLS = [
     '/js/services/bible-api.js',
     '/js/services/i18n.js',
     '/js/services/storage.js',
+    '/js/shared/arena-bridge.js',
     '/js/shared/messages.js',
     '/js/shared/navbar.js',
     '/js/shared/navigation.js',
