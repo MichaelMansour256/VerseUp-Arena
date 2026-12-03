@@ -54,26 +54,5 @@ export const navigationMixin = {
         Object.entries(this.viewPanels).forEach(([key, panel]) => {
             if (panel) panel.classList.toggle('hidden', key !== view);
         });
-    },
-
-    // Home launcher cards jump directly to their feature pages.
-    // (Extracted from the page dispatcher's `default` case.)
-    wireHomeCardNavigation() {
-        const pageTargets = {
-            quote: 'pages/quote.html',
-            game: 'pages/memory.html',
-            reverse: 'pages/reverse.html',
-            scramble: 'pages/scramble.html',
-            whoami: 'pages/whoami.html',
-            wordle: 'pages/wordle.html',
-            emojiverse: 'pages/emojiverse.html',
-            crossword: 'pages/crossword.html'
-        };
-        document.querySelectorAll('.home-card[data-target]').forEach(card => {
-            card.addEventListener('click', () => {
-                const href = pageTargets[card.dataset.target];
-                if (href) window.location.href = href;
-            });
-        });
     }
 };

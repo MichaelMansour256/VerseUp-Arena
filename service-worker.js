@@ -1,6 +1,6 @@
-const STATIC_CACHE = 'verseup-static-v1';
-const ROUTES_CACHE = 'verseup-routes-v1';
-const DYNAMIC_CACHE = 'verseup-dynamic-v1';
+const STATIC_CACHE = 'verseup-static-v2';
+const ROUTES_CACHE = 'verseup-routes-v2';
+const DYNAMIC_CACHE = 'verseup-dynamic-v2';
 
 const PRECACHE_URLS = [
     '/', '/index.html', '/offline.html',
@@ -15,7 +15,35 @@ const PRECACHE_URLS = [
     '/assets/images/pwa-192x192.png', '/assets/images/pwa-512x512.png',
     '/assets/images/pwa-512x512-maskable.png', '/assets/icons/logo.svg',
     '/assets/images/verseup_logo.png', '/assets/images/logo.png',
-    '/assets/images/og-image.png', '/manifest.webmanifest'
+    '/assets/images/og-image.png', '/manifest.webmanifest',
+    // Every page now loads only its own feature module, so precache them all
+    // to keep every game playable offline after the first visit.
+    '/js/app.js',
+    '/js/data/bible-database.js',
+    '/js/data/games/emojiverse-data.js',
+    '/js/data/games/whoami-data.js',
+    '/js/data/games/wordle-data.js',
+    '/js/features/games/crossword-game.js',
+    '/js/features/games/emojiverse-game.js',
+    '/js/features/games/flip-card-game.js',
+    '/js/features/games/game-utils.js',
+    '/js/features/games/memory-game.js',
+    '/js/features/games/reverse-game.js',
+    '/js/features/games/scramble-game.js',
+    '/js/features/games/whoami-game.js',
+    '/js/features/games/word-game.js',
+    '/js/features/games/wordle-game.js',
+    '/js/features/quote/quote-feature.js',
+    '/js/features/quote/quote-renderer.js',
+    '/js/features/quote/quote-search.js',
+    '/js/pwa.js',
+    '/js/services/bible-api.js',
+    '/js/services/i18n.js',
+    '/js/services/storage.js',
+    '/js/shared/messages.js',
+    '/js/shared/navbar.js',
+    '/js/shared/navigation.js',
+    '/js/shared/theme.js'
 ];
 
 self.addEventListener('install', (event) => {

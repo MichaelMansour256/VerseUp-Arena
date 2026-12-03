@@ -2,18 +2,31 @@
 // dispatcher (one HTML page per feature, selected via <body data-page>), the
 // verse browser, and composition of the shared + feature mixins. Shared
 // UI concerns live in js/shared/, features in js/features/.
-import { reverseGameMixin } from './features/games/reverse-game.js';
-import { scrambleGameMixin } from './features/games/scramble-game.js';
-import { quoteFeatureMixin } from './features/quote/quote-feature.js';
-import { memoryGameMixin } from './features/games/memory-game.js';
-import { whoamiGameMixin } from './features/games/whoami-game.js';
-import { wordleGameMixin } from './features/games/wordle-game.js';
-import { emojiverseGameMixin } from './features/games/emojiverse-game.js';
-import { crosswordGameMixin } from './features/games/crossword-game.js';
 import { attachSwipeGrading } from './features/games/game-utils.js';
 import { navbarMixin } from './shared/navbar.js';
 import { themeMixin } from './shared/theme.js';
 import { navigationMixin } from './shared/navigation.js';
+import { messagesMixin } from './shared/messages.js';
+
+// Each page loads only its own feature module; home loads none. Started at
+// module evaluation so the download runs in parallel with HTML parsing.
+const PAGE_FEATURES = {
+    quote: () => import('./features/quote/quote-feature.js').then(m => m.quoteFeatureMixin),
+    memory: () => import('./features/games/memory-game.js').then(m => m.memoryGameMixin),
+    reverse: () => import('./features/games/reverse-game.js').then(m => m.reverseGameMixin),
+    scramble: () => import('./features/games/scramble-game.js').then(m => m.scrambleGameMixin),
+    whoami: () => import('./features/games/whoami-game.js').then(m => m.whoamiGameMixin),
+    wordle: () => import('./features/games/wordle-game.js').then(m => m.wordleGameMixin),
+    emojiverse: () => import('./features/games/emojiverse-game.js').then(m => m.emojiverseGameMixin),
+    crossword: () => import('./features/games/crossword-game.js').then(m => m.crosswordGameMixin)
+};
+const currentPage = (document.body && document.body.dataset.page) || 'home';
+const pageFeatureReady = PAGE_FEATURES[currentPage]
+    ? PAGE_FEATURES[currentPage]().catch(error => {
+        console.error('VerseUp: failed to load page feature:', error);
+        return null;
+    })
+    : Promise.resolve(null);
 
 class BibleQuoteGenerator {
     constructor() {
@@ -63,7 +76,8 @@ class BibleQuoteGenerator {
         this.reverseGameStateKey = 'bible-reverse-game-state';
         this.reverseGameCategoryKey = 'bible-reverse-game-category';
         this.reverseGameDifficultyKey = 'bible-reverse-game-difficulty';
-        this.reverseGamePool = this.createReverseGamePool();
+        // Pools come from the feature mixin loaded for this page (only one is).
+        this.reverseGamePool = this.callFeature('createReverseGamePool') || this.callFeature('createScrambleGamePool');
         this.scrambleGameTimer = null;
         this.scrambleGameStartTime = null;
         this.scrambleGameState = {
@@ -89,7 +103,7 @@ class BibleQuoteGenerator {
             didntCount: 0
         };
         this.whoamiGameDifficultyKey = 'bible-whoami-game-difficulty';
-        this.whoamiGamePool = this.createWhoamiGamePool();
+        this.whoamiGamePool = this.callFeature('createWhoamiGamePool');
         this.whoamiUsedPersons = new Set();
         this.wordleGameTimer = null;
         this.wordleGameStartTime = null;
@@ -108,7 +122,7 @@ class BibleQuoteGenerator {
         this.wordleGameStateKey = 'bible-wordle-game-state';
         this.wordleGameCategoryKey = 'bible-wordle-game-category';
         this.wordleGameLengthKey = 'bible-wordle-game-length';
-        this.wordleGamePool = this.createWordlePool();
+        this.wordleGamePool = this.callFeature('createWordlePool');
         this.wordleUsedWords = new Set();
         this.emojiverseGameState = {
             card: null,
@@ -121,7 +135,7 @@ class BibleQuoteGenerator {
             didntCount: 0
         };
         this.emojiverseGameDifficultyKey = 'bible-emojiverse-game-difficulty';
-        this.emojiverseGamePool = this.createEmojiverseGamePool();
+        this.emojiverseGamePool = this.callFeature('createEmojiverseGamePool');
         this.emojiverseUsedCards = new Set();
         this.crosswordGameState = {
             entries: [],
@@ -160,6 +174,11 @@ class BibleQuoteGenerator {
         } catch (error) {
             console.error('VerseUp initialisation error:', error);
         }
+    }
+
+    // Calls a feature-mixin method if this page loaded that feature.
+    callFeature(name) {
+        return typeof this[name] === 'function' ? this[name]() : null;
     }
 
     // Lazy-loads the full Arabic Bible dataset the first time a view that needs
@@ -286,10 +305,8 @@ class BibleQuoteGenerator {
                 this.loadCrosswordDictionaryEntries();
                 break;
             default:
-                // 'home' page needs no feature wiring, but its launcher cards
-                // should navigate to the matching feature pages (shared
-                // navigation mixin).
-                this.wireHomeCardNavigation();
+                // 'home' needs no feature wiring: its launcher cards are plain
+                // <a href> links to the feature pages.
                 break;
         }
     }
@@ -956,25 +973,20 @@ class BibleQuoteGenerator {
 
 }
 
-// Compose the shared app-shell mixins (navigation, navbar, theme) and every
-// page-feature mixin onto the prototype — the same composition pattern the
-// monolith used, now spread across shared/ and features/ modules.
+// Compose the shared app-shell mixins (navigation, navbar, theme, messages)
+// onto the prototype; the current page's feature mixin is added once its
+// module has loaded (see PAGE_FEATURES above).
 Object.assign(
     BibleQuoteGenerator.prototype,
     navigationMixin,
     navbarMixin,
     themeMixin,
-    reverseGameMixin,
-    scrambleGameMixin,
-    wordleGameMixin,
-    quoteFeatureMixin,
-    memoryGameMixin,
-    whoamiGameMixin,
-    emojiverseGameMixin,
-    crosswordGameMixin
+    messagesMixin
 );
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    const featureMixin = await pageFeatureReady;
+    if (featureMixin) Object.assign(BibleQuoteGenerator.prototype, featureMixin);
     new BibleQuoteGenerator();
     
     // Initialize PWA features
