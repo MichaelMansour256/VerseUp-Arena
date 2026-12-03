@@ -1,4 +1,9 @@
 import { buzz, formatGameClock, getAdjacentBibleVerse, normalizeArabicForMatch, normalizeGameText } from './game-utils.js';
+import { newRoundId, reportRoundCompleted } from '../../shared/arena-bridge.js';
+
+// Memory rounds at or above this score count as completed for the embedding
+// app's XP (the "very good" band in the status messages).
+export const MEMORY_XP_MIN_SCORE = 80;
 
 // Fallback decoy words used when a verse does not have enough non-hidden words
 // to mix into the word bank.
@@ -161,7 +166,9 @@ export const memoryGameMixin = {
             hiddenIndices: masked.hiddenIndices,
             hiddenWords: masked.hiddenWords,
             lastScore: 0,
-            nextVerse: null
+            nextVerse: null,
+            roundId: newRoundId('memory'),
+            revealed: false
         };
 
         document.getElementById('game-reference').textContent = verse.reference;
@@ -370,6 +377,9 @@ export const memoryGameMixin = {
         const userText = this.getFilledGameAnswerText();
         const score = this.calculateGameScore(this.gameState.verse.text, userText);
         this.updateGameScore(score);
+        if (score >= MEMORY_XP_MIN_SCORE && !this.gameState.revealed) {
+            reportRoundCompleted({ game: 'memory', roundId: this.gameState.roundId, score });
+        }
         this.persistGameState();
         this.stopGameTimer();
 
@@ -407,6 +417,9 @@ export const memoryGameMixin = {
             return;
         }
 
+        // Revealing fills every blank and re-enables Check, which would then
+        // score 100%; mark the round so it earns no XP.
+        this.gameState.revealed = true;
         const blankInputs = document.querySelectorAll('#game-verse-display .game-blank');
         blankInputs.forEach((input, index) => {
             input.value = this.gameState.hiddenWords[index] || '';
